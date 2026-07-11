@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+/* ─── Forest Invoicing – Google Fonts ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;600&display=swap');
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+
+
+@theme {
+    /* ── Fonts ────────────────────────────────────────── */
+    --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* ── Radius scale (Forest Invoicing) ──────────────── */
+    --radius-sm:   0.25rem;
+    --radius:      0.5rem;
+    --radius-md:   0.75rem;
+    --radius-lg:   1rem;
+    --radius-xl:   1.5rem;
+    --radius-full: 9999px;
+
+    /* ── Colour aliases → CSS vars ────────────────────── */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* ── Status badge colours ─────────────────────────── */
+    --color-status-paid-bg:      var(--status-paid-bg);
+    --color-status-paid-text:    var(--status-paid-text);
+    --color-status-overdue-bg:   var(--status-overdue-bg);
+    --color-status-overdue-text: var(--status-overdue-text);
+    --color-status-draft-bg:     var(--status-draft-bg);
+    --color-status-draft-text:   var(--status-draft-text);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   :root — Forest Invoicing light tokens
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+    /* Surfaces */
+    --background:              #f9f9ff;
+    --foreground:              #111c2d;
+
+    /* Cards & popovers */
+    --card:                    #ffffff;
+    --card-foreground:         #111c2d;
+    --popover:                 #ffffff;
+    --popover-foreground:      #111c2d;
+
+    /* Primary — Forest Green */
+    --primary:                 #155e37;
+    --primary-foreground:      #ffffff;
+
+    /* Secondary — vibrant accent green */
+    --secondary:               #6dfe9c;
+    --secondary-foreground:    #007439;
+
+    /* Muted — surface-container */
+    --muted:                   #e7eeff;
+    --muted-foreground:        #404941;
+
+    /* Accent — surface-container-high */
+    --accent:                  #dee8ff;
+    --accent-foreground:       #111c2d;
+
+    /* Destructive */
+    --destructive:             #ba1a1a;
+    --destructive-foreground:  #ffffff;
+
+    /* Borders & inputs */
+    --border:                  #bfc9bf;
+    --input:                   #bfc9bf;
+    --ring:                    #155e37;
+
+    /* Charts */
+    --chart-1: #155e37;
+    --chart-2: #4de082;
+    --chart-3: #006d36;
+    --chart-4: #abf3bf;
+    --chart-5: #8fd6a5;
+
+    /* Radius base */
+    --radius: 0.5rem;
+
+    /* Sidebar — surface-container-low */
+    --sidebar:                    #f0f3ff;
+    --sidebar-foreground:         #111c2d;
+    --sidebar-primary:            #155e37;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent:             #dee8ff;
+    --sidebar-accent-foreground:  #111c2d;
+    --sidebar-border:             #bfc9bf;
+    --sidebar-ring:               #155e37;
+
+    /* Status badge tokens */
+    --status-paid-bg:      rgba(109, 254, 156, 0.15);
+    --status-paid-text:    #006d36;
+    --status-overdue-bg:   rgba(186, 26, 26, 0.10);
+    --status-overdue-text: #93000a;
+    --status-draft-bg:     #e7eeff;
+    --status-draft-text:   #404941;
+}
+
+
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Typography scale ────────────────────────────── */
+    .text-headline-xl {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 48px;
+        letter-spacing: -0.02em;
+    }
+    .text-headline-lg {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 40px;
+        letter-spacing: -0.01em;
+    }
+    .text-headline-lg-mobile {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 36px;
+    }
+    .text-headline-md {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 32px;
+    }
+    .text-headline-sm {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+    }
+    .text-body-lg {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 28px;
+    }
+    .text-body-md {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+    }
+    .text-body-sm {
+        font-family: 'Hanken Grotesk', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+    .text-label-md {
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 16px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+}
+
